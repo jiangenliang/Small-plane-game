@@ -3,12 +3,12 @@ package com.tarena.fly;
 import java.util.Random;
 
 /**
- * µĞ·É»ú: ÊÇ·ÉĞĞÎï£¬Ò²ÊÇµĞÈË
+ * ï¿½Ğ·É»ï¿½: ï¿½Ç·ï¿½ï¿½ï¿½ï¿½ï£¬Ò²ï¿½Çµï¿½ï¿½ï¿½
  */
 public class Airplane extends FlyingObject implements Enemy {
-	private int speed = 3;  //ÒÆ¶¯²½Öè
+	private int speed = 3;  //ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½
 	
-	/** ³õÊ¼»¯Êı¾İ */
+	/** ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 	public Airplane(){
 		this.image = ShootGame.airplane;
 		width = image.getWidth();
@@ -18,22 +18,32 @@ public class Airplane extends FlyingObject implements Enemy {
 		x = rand.nextInt(ShootGame.WIDTH - width);
 	}
 	
-	/** »ñÈ¡·ÖÊı */
+	/** ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ */
 	@Override
 	public int getScore() {  
 		return 5;
 	}
 
-	/** //Ô½½ç´¦Àí */
+	/** //Ô½ï¿½ç´¦ï¿½ï¿½ */
 	@Override
 	public 	boolean outOfBounds() {   
 		return y>ShootGame.HEIGHT;
 	}
 
-	/** ÒÆ¶¯ */
+	/** ï¿½Æ¶ï¿½ */
 	@Override
 	public void step() {   
 		y += speed;
+	}
+	
+	/** è®¾ç½®é€Ÿåº¦ */
+	public void setSpeed(int speed) {
+		this.speed = speed;
+	}
+	
+	/** è·å–é€Ÿåº¦ */
+	public int getSpeed() {
+		return speed;
 	}
 
 }
